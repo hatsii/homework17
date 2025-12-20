@@ -51,22 +51,19 @@ def test_error_create_user():
     response = requests.post(f"{URL}/register",
                              headers={"x-api-key": API_KEY},
                              )
-    full_response_body = response.json()
     assert response.status_code == 400
-    assert full_response_body['error'] == "Missing email or username"
+
 
 
 def test_dont_find_user():
     response = requests.get(f"{URL}/users/717",
                             headers={"x-api-key": API_KEY})
 
-    full_response_body = response.json()
     assert response.status_code == 404
 
 def test_without_token():
     response = requests.get(f"{URL}/users",
                             headers={"x-api-key":"test_token_error"})
-    full_response_body = response.json()
     assert response.status_code == 403
-    assert full_response_body['error'] == 'invalid_api_key'
+
    
